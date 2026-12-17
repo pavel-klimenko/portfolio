@@ -1,0 +1,147 @@
+// Header компонент
+
+@use "variables" as *;
+
+.header {
+  position: relative;
+  overflow: hidden;
+  padding-top: $section-padding-y;
+  padding-bottom: $section-padding-y;
+
+  border-bottom-right-radius: $radius-header;
+  border-color: $color-black;
+  color: $color-white;
+}
+
+// Интерполяция селектора
+.header .#{$header-container} {
+  position: relative;
+  z-index: 9;
+}
+
+.header-video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-bottom-right-radius: $radius-header;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  column-gap: $gap-header-row;
+}
+
+.header-img {
+  border-radius: $radius-img-header;
+}
+
+.header-title {
+  margin-bottom: $margin-bottom-header-title;
+  font-weight: bold;
+  font-size: $size-header-title;
+}
+
+.header-text {
+  margin-bottom: $margin-bottom-header-text;
+  font-size: $size-header-text;
+  font-weight: 300;
+}
+
+.header-btns {
+  display: flex;
+  column-gap: $gap-btns;
+}
+
+.btn {
+  height: 48px;
+  padding-top: 15px;
+  padding-left: 25px;
+  padding-right: 25px;
+  background-color: $color-black;
+  border-radius: $radius-btn;
+  color: $color-white;
+  line-height: $line-height-one;
+
+  @include transition;
+}
+
+.btn:hover#{$hover-suffix} {
+  background-color: $color-accent;
+}
+
+.btn-outline {
+  height: 48px;
+  padding-top: 15px;
+  padding-left: 25px;
+  padding-right: 25px;
+
+  border: 1px solid $color-gray-border;
+  border-radius: $radius-btn;
+
+  color: $color-white;
+  line-height: $line-height-one;
+
+  @include transition;
+}
+
+.btn-outline:hover {
+  border-color: $color-accent;
+}
+
+// Media queries для header
+@include breakpoint(desktop) {
+  .header-row {
+    column-gap: $gap-header-row-1080;
+  }
+
+  .header-img {
+    width: $width-header-img-1080;
+    border-radius: $radius-header-img-1080;
+  }
+
+  .header-title {
+    font-size: $size-header-title-1080;
+  }
+
+  .header-text {
+    font-size: $size-header-text-1080;
+  }
+}
+
+@include breakpoint(mobile) {
+  .header {
+    padding-top: $padding-header-top-767;
+    padding-bottom: $padding-header-bottom-767;
+    border-bottom-right-radius: $radius-header-767;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: $row-gap-header-767;
+  }
+
+  .header-img {
+    max-width: 100%;
+    width: auto;
+  }
+
+  .header-title {
+    font-size: $size-header-title-767;
+  }
+
+  .header-text {
+    font-size: $size-header-text-767;
+  }
+
+  .btn,
+  .btn-outline {
+    height: $height-btn-767;
+    padding: $padding-btn-767;
+  }
+}

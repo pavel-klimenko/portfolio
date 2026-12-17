@@ -1,0 +1,105 @@
+// Переменные Sass
+$font-primary: "Montserrat", sans-serif;
+
+$color-black: #000000;
+$color-white: #ffffff;
+$color-gray-light: #f1f1f1;
+$color-gray-mid: #dedede;
+$color-gray-text: #555555;
+$color-gray-border: #363636;
+$color-dark-bg: #252525;
+$color-footer-bg: #1e1e1e;
+$color-footer-text: #5d5d5d;
+$color-footer-link: #5886a8;
+$color-accent: #0e2c58;
+
+$container-max-width: 1200px;
+$container-padding: 15px;
+
+$section-padding-y: 80px;
+$contacts-padding-y: 80px;
+$footer-padding-y: 30px;
+
+$radius-header: 100px;
+$radius-img-header: 80px;
+$radius-img-project: 30px;
+$radius-btn: 8px;
+$radius-messanger: 20px;
+
+$size-header-title: 60px;
+$size-header-text: 26px;
+$size-portfolio-title: 52px;
+$size-project-title: 20px;
+$size-messanger: 20px;
+$size-footer-inner: 14px;
+$size-inner-page-title: 52px;
+
+$line-height-one: 1;
+$line-height-text: 1.5;
+
+$gap-header-row: 60px;
+$gap-btns: 20px;
+$gap-projects-row: 70px;
+$gap-messangers: 30px;
+$gap-messanger: 15px;
+
+$transition-fast: all 0.2s linear;
+$transition-bg: background-color 0.2s;
+$transition-img: opacity 0.2s ease-in;
+$transition-backlink: all 0.2s ease-in;
+
+$margin-bottom-header-title: 10px;
+$margin-bottom-header-text: 20px;
+$margin-bottom-portfolio-title: 65px;
+$margin-bottom-project-img: 30px;
+$margin-bottom-contacts-title: 65px;
+$margin-bottom-inner-page-details: 40px;
+$margin-bottom-inner-page-img: 40px;
+$margin-bottom-inner-page: 40px;
+
+$img-path: "../img";
+
+$breakpoint-desktop: 1080px;
+$breakpoint-mobile: 767px;
+
+$gap-header-row-1080: 30px;
+$width-header-img-1080: 300px;
+$radius-header-img-1080: 30px;
+$size-header-title-1080: 52px;
+$size-header-text-1080: 22px;
+$size-title-1080: 42px;
+
+$padding-header-top-767: 20px;
+$padding-header-bottom-767: 40px;
+$radius-header-767: 60px;
+$gap-header-row-767: 20px;
+$row-gap-header-767: 20px;
+$size-header-title-767: 32px;
+$size-header-text-767: 18px;
+$height-btn-767: 42px;
+$padding-btn-767: 12px 15px 0;
+$padding-portfolio-767: 40px 0;
+$margin-bottom-portfolio-title-767: 30px;
+$size-portfolio-title-767: 28px;
+$row-gap-projects-767: 30px;
+$margin-bottom-project-img-767: 20px;
+$radius-project-img-767: 14px;
+$size-project-title-767: 16px;
+$gap-messangers-767: 20px;
+$padding-messanger-767: 32px 20px;
+$radius-messanger-767: 20px;
+$size-messanger-767: 16px;
+$size-footer-inner-767: 12px;
+$padding-inner-page-767: 40px 0;
+$margin-bottom-inner-page-title-767: 20px;
+$size-inner-page-title-767: 28px;
+$row-gap-inner-page-details-767: 20px;
+$margin-bottom-inner-page-details-767: 20px;
+$row-gap-inner-page-text-767: 20px;
+$margin-bottom-inner-page-img-767: 20px;
+$padding-inner-page-backlink-767: 20px;
+
+// Интерполяция переменные
+$header-container: container;
+$hover-suffix: "";
+$anchor-attr: "";

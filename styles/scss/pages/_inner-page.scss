@@ -1,0 +1,104 @@
+// Inner Page компонент
+
+@use "variables" as *;
+
+.inner-page {
+  padding: 80px 0 $margin-bottom-inner-page;
+}
+
+.inner-page-details {
+  display: flex;
+  flex-direction: column;
+  row-gap: 25px;
+  align-items: center;
+
+  margin-bottom: $margin-bottom-inner-page-details;
+  text-align: center;
+}
+
+.inner-page-title {
+  font-size: $size-inner-page-title;
+  font-weight: 700;
+}
+
+.inner-page-text {
+  max-width: 570px;
+
+  display: flex;
+  flex-direction: column;
+  row-gap: 25px;
+
+  color: $color-gray-text;
+  line-height: $line-height-text;
+}
+
+.inner-page-link {
+  color: $color-black;
+}
+
+.inner-page-link a {
+  color: $color-black;
+  text-decoration: underline;
+}
+
+.inner-page-img {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: $margin-bottom-inner-page-img;
+}
+
+.inner-page-backlink {
+  max-width: 770px;
+  margin: 0 auto;
+  padding: 30px;
+
+  display: flex;
+  column-gap: 10px;
+  align-items: center;
+  justify-content: center;
+
+  background-color: $color-gray-light;
+  text-align: center;
+  color: $color-black;
+
+  @include transition;
+}
+
+.inner-page-backlink:hover {
+  background-color: $color-gray-mid;
+}
+
+// Media queries для inner page
+@include breakpoint(desktop) {
+  .inner-page-title {
+    font-size: $size-title-1080;
+  }
+}
+
+@include breakpoint(mobile) {
+  .inner-page {
+    padding: $padding-inner-page-767;
+  }
+
+  .inner-page-title {
+    margin-bottom: $margin-bottom-inner-page-title-767;
+    font-size: $size-inner-page-title-767;
+  }
+
+  .inner-page-details {
+    row-gap: $row-gap-inner-page-details-767;
+    margin-bottom: $margin-bottom-inner-page-details-767;
+  }
+
+  .inner-page-text {
+    row-gap: $row-gap-inner-page-text-767;
+  }
+
+  .inner-page-img {
+    margin-bottom: $margin-bottom-inner-page-img-767;
+  }
+
+  .inner-page-backlink {
+    padding: $padding-inner-page-backlink-767;
+  }
+}

@@ -1,0 +1,72 @@
+// Contacts компонент
+
+@use "variables" as *;
+
+.contacts {
+  padding: $contacts-padding-y 0;
+  border-top-left-radius: $radius-header;
+  background-color: $color-dark-bg;
+  color: $color-white;
+}
+
+.contacts-title {
+  margin-bottom: $margin-bottom-contacts-title;
+  font-size: $size-portfolio-title;
+  font-weight: 700;
+  text-align: center;
+}
+
+.messangers {
+  display: flex;
+  column-gap: $gap-messangers;
+  flex-wrap: wrap;
+}
+
+.messanger {
+  flex-grow: 1;
+
+  display: flex;
+  column-gap: $gap-messanger;
+  align-items: center;
+
+  padding: 46px 20px;
+  border-radius: $radius-messanger;
+  border: 1px solid $color-gray-border;
+
+  color: $color-white;
+  font-size: $size-messanger;
+
+  @include transition($property: background-color, $duration: 0.2s);
+}
+
+.messanger:hover {
+  background-color: #1e1e1e;
+}
+
+// Media queries для contacts
+@include breakpoint(desktop) {
+  .contacts-title {
+    font-size: $size-title-1080;
+  }
+}
+
+@include breakpoint(mobile) {
+  .contacts {
+    padding: $padding-portfolio-767;
+  }
+
+  .contacts-title {
+    margin-bottom: $margin-bottom-portfolio-title-767;
+    font-size: $size-portfolio-title-767;
+  }
+
+  .messangers {
+    gap: $gap-messangers-767;
+  }
+
+  .messanger {
+    padding: $padding-messanger-767;
+    border-radius: $radius-messanger-767;
+    font-size: $size-messanger-767;
+  }
+}

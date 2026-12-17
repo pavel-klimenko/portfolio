@@ -1,0 +1,26 @@
+// Footer компонент
+
+@use "variables" as *;
+
+.footer {
+  padding: $footer-padding-y;
+  background-color: $color-footer-bg;
+  color: $color-footer-text;
+}
+
+// Интерполяция селектора
+.footer a#{$anchor-attr} {
+  color: $color-footer-link;
+}
+
+.footer-inner {
+  font-size: $size-footer-inner;
+  text-align: center;
+}
+
+// Media queries для footer
+@include breakpoint(mobile) {
+  .footer-inner {
+    font-size: $size-footer-inner-767;
+  }
+}

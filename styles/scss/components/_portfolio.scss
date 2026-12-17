@@ -1,0 +1,77 @@
+// Portfolio компонент
+
+@use "variables" as *;
+
+.portfolio {
+  padding: $section-padding-y 0;
+}
+
+.portfolio-title {
+  margin-bottom: $margin-bottom-portfolio-title;
+  font-size: $size-portfolio-title;
+  font-weight: 700;
+  text-align: center;
+}
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  row-gap: $gap-projects-row;
+  align-items: center;
+}
+
+.project {
+  text-align: center;
+}
+
+.project-img {
+  margin-bottom: $margin-bottom-project-img;
+  border-radius: $radius-img-project;
+
+  @include transition($property: opacity, $duration: 0.2s, $timing: ease-in);
+}
+
+.project-img:hover {
+  opacity: 0.8;
+}
+
+.project-title {
+  font-size: $size-project-title;
+}
+
+// Интерполяция селектора
+.project-title a#{$anchor-attr} {
+  color: $color-black;
+  text-decoration: underline;
+}
+
+// Media queries для portfolio
+@include breakpoint(desktop) {
+  .portfolio-title {
+    font-size: $size-title-1080;
+  }
+}
+
+@include breakpoint(mobile) {
+  .portfolio {
+    padding: $padding-portfolio-767;
+  }
+
+  .portfolio-title {
+    margin-bottom: $margin-bottom-portfolio-title-767;
+    font-size: $size-portfolio-title-767;
+  }
+
+  .projects {
+    row-gap: $row-gap-projects-767;
+  }
+
+  .project-img {
+    margin-bottom: $margin-bottom-project-img-767;
+    border-radius: $radius-project-img-767;
+  }
+
+  .project-title {
+    font-size: $size-project-title-767;
+  }
+}

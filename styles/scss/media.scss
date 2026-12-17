@@ -1,45 +1,95 @@
-@media (max-width: 1080px) {
+// Переменные Sass для медиазапросов
+
+// Точки останова (breakpoints)
+$breakpoint-desktop: 1080px;
+$breakpoint-mobile: 767px;
+
+// Переменные для 1080px
+$gap-header-row-1080: 30px;
+$width-header-img-1080: 300px;
+$radius-header-img-1080: 30px;
+$size-header-title-1080: 52px;
+$size-header-text-1080: 22px;
+$size-title-1080: 42px;
+
+// Переменные для 767px
+$padding-header-top-767: 20px;
+$padding-header-bottom-767: 40px;
+$radius-header-767: 60px;
+$gap-header-row-767: 20px;
+$row-gap-header-767: 20px;
+$size-header-title-767: 32px;
+$size-header-text-767: 18px;
+$height-btn-767: 42px;
+$padding-btn-767: 12px 15px 0;
+$padding-portfolio-767: 40px 0;
+$margin-bottom-portfolio-title-767: 30px;
+$size-portfolio-title-767: 28px;
+$row-gap-projects-767: 30px;
+$margin-bottom-project-img-767: 20px;
+$radius-project-img-767: 14px;
+$size-project-title-767: 16px;
+$gap-messangers-767: 20px;
+$padding-messanger-767: 32px 20px;
+$radius-messanger-767: 20px;
+$size-messanger-767: 16px;
+$size-footer-inner-767: 12px;
+$padding-inner-page-767: 40px 0;
+$margin-bottom-inner-page-title-767: 20px;
+$size-inner-page-title-767: 28px;
+$row-gap-inner-page-details-767: 20px;
+$margin-bottom-inner-page-details-767: 20px;
+$row-gap-inner-page-text-767: 20px;
+$margin-bottom-inner-page-img-767: 20px;
+$padding-inner-page-backlink-767: 20px;
+
+// ////////////////////////////////////////////////////////////
+// Интерполяция breakpoint-переменных в медиазапросах
+// ////////////////////////////////////////////////////////////
+
+@media (max-width: #{$breakpoint-desktop}) {
+    // Header
     .header-row {
-        column-gap: 30px;
+        column-gap: $gap-header-row-1080;
     }
 
     .header-img {
-        width: 300px;
-        border-radius: 30px;
+        width: $width-header-img-1080;
+        border-radius: $radius-header-img-1080;
     }
 
     .header-title {
-        font-size: 52px;
+        font-size: $size-header-title-1080;
     }
 
     .header-text {
-        font-size: 22px;
+        font-size: $size-header-text-1080;
     }
 
-    .portfolio-title {
-        font-size: 42px;
-    }
-
-    .contacts-title {
-        font-size: 42px;
-    }
-
+    // Заголовки (общий размер для всех страниц при 1080px)
+    .portfolio-title,
+    .contacts-title,
     .inner-page-title {
-        font-size: 42px;
+        font-size: $size-title-1080;
     }
 }
 
-@media (max-width: 767px) {
+// ////////////////////////////////////////////////////////////
+// Интерполяция breakpoint-переменных в медиазапросах (мобильные)
+// ////////////////////////////////////////////////////////////
+
+@media (max-width: #{$breakpoint-mobile}) {
+    // Header
     .header {
-        padding-top: 20px;
-        padding-bottom: 40px;
-        border-bottom-right-radius: 60px;
+        padding-top: $padding-header-top-767;
+        padding-bottom: $padding-header-bottom-767;
+        border-bottom-right-radius: $radius-header-767;
     }
 
     .header-row {
         flex-direction: column;
         align-items: flex-start;
-        row-gap: 20px;
+        row-gap: $row-gap-header-767;
     }
 
     .header-img {
@@ -48,96 +98,91 @@
     }
 
     .header-title {
-        font-size: 32px;
+        font-size: $size-header-title-767;
     }
 
     .header-text {
-        font-size: 18px;
+        font-size: $size-header-text-767;
     }
 
-    /*BTNS*/
+    /* Кнопки */
     .btn,
     .btn-outline {
-        height: 42px;
-        padding: 12px 15px 0;
+        height: $height-btn-767;
+        padding: $padding-btn-767;
     }
 
     /* Portfolio */
-
     .portfolio {
-        padding: 40px 0;
+        padding: $padding-portfolio-767;
     }
 
     .portfolio-title {
-        margin-bottom: 30px;
-        font-size: 28px;
+        margin-bottom: $margin-bottom-portfolio-title-767;
+        font-size: $size-portfolio-title-767;
     }
 
     .projects {
-        row-gap: 30px;
+        row-gap: $row-gap-projects-767;
     }
 
     .project-img {
-        margin-bottom: 20px;
-        border-radius: 14px;
+        margin-bottom: $margin-bottom-project-img-767;
+        border-radius: $radius-project-img-767;
     }
 
     .project-title {
-        font-size: 16px;
+        font-size: $size-project-title-767;
     }
-    
 
     /* Contacts */
-
     .contacts {
-        padding: 40px 0;
+        padding: $padding-portfolio-767;
     }
 
     .contacts-title {
-        margin-bottom: 30px;
-        font-size: 28px;
+        margin-bottom: $margin-bottom-portfolio-title-767;
+        font-size: $size-portfolio-title-767;
     }
 
     .messangers {
-        gap: 20px;
+        gap: $gap-messangers-767;
     }
 
     .messanger {
-        padding: 32px 20px;
-        border-radius: 20px;
-        font-size: 16px;
+        padding: $padding-messanger-767;
+        border-radius: $radius-messanger-767;
+        font-size: $size-messanger-767;
     }
 
     .footer-inner {
-        font-size: 12px;
+        font-size: $size-footer-inner-767;
     }
 
     /* Inner page */
-
     .inner-page {
-        padding: 40px 0;
+        padding: $padding-inner-page-767;
     }
 
     .inner-page-title {
-        margin-bottom: 20px;
-        font-size: 28px;
+        margin-bottom: $margin-bottom-inner-page-title-767;
+        font-size: $size-inner-page-title-767;
     }
 
     .inner-page-details {
-        row-gap: 20px;
-        margin-bottom: 20px;
+        row-gap: $row-gap-inner-page-details-767;
+        margin-bottom: $margin-bottom-inner-page-details-767;
     }
 
     .inner-page-text {
-        row-gap: 20px;
+        row-gap: $row-gap-inner-page-text-767;
     }
 
     .inner-page-img {
-        margin-bottom: 20px;
+        margin-bottom: $margin-bottom-inner-page-img-767;
     }
 
     .inner-page-backlink {
-        padding: 20px;
+        padding: $padding-inner-page-backlink-767;
     }
-
 }

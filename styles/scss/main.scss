@@ -1,84 +1,161 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+// Переменные Sass
+$font-primary: "Montserrat", sans-serif;
 
+$color-black: #000000;
+$color-white: #ffffff;
+$color-gray-light: #f1f1f1;
+$color-gray-mid: #dedede;
+$color-gray-text: #555555;
+$color-gray-border: #363636;
+$color-dark-bg: #252525;
+$color-footer-bg: #1e1e1e;
+$color-footer-text: #5d5d5d;
+$color-footer-link: #5886a8;
+$color-accent: #0e2c58;
 
-/* Base */
+// Container
+$container-max-width: 1200px;
+$container-padding: 15px;
+
+// Padding vertical (секции)
+$section-padding-y: 80px;
+$contacts-padding-y: 80px;
+$footer-padding-y: 30px;
+
+// Border radius
+$radius-header: 100px;
+$radius-img-header: 80px;
+$radius-img-project: 30px;
+$radius-btn: 8px;
+$radius-messanger: 20px;
+
+// Font sizes
+$size-header-title: 60px;
+$size-header-text: 26px;
+$size-portfolio-title: 52px;
+$size-project-title: 20px;
+$size-messanger: 20px;
+$size-footer-inner: 14px;
+$size-inner-page-title: 52px;
+
+// Line heights
+$line-height-one: 1;
+$line-height-text: 1.5;
+
+// Gaps
+$gap-header-row: 60px;
+$gap-btns: 20px;
+$gap-projects-row: 70px;
+$gap-messangers: 30px;
+$gap-messanger: 15px;
+
+// Transitions
+$transition-fast: all 0.2s linear;
+$transition-bg: background-color 0.2s;
+$transition-img: opacity 0.2s ease-in;
+$transition-backlink: all 0.2s ease-in;
+
+// Margins
+$margin-bottom-header-title: 10px;
+$margin-bottom-header-text: 20px;
+$margin-bottom-portfolio-title: 65px;
+$margin-bottom-project-img: 30px;
+$margin-bottom-messanger-img: none;
+$margin-bottom-contacts-title: 65px;
+$margin-bottom-inner-page-details: 40px;
+$margin-bottom-inner-page-img: 40px;
+$margin-bottom-inner-page: 40px;
+
+// Папка с изображениями (пример интерполяции в url)
+$img-path: "../img";
+
+// ////////////////////////////////////////////////////////////
+// Base
+// ////////////////////////////////////////////////////////////
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
+  font-family: $font-primary;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: $container-max-width;
   margin: 0 auto;
-  padding: 0 15px;
+  padding: 0 $container-padding;
 }
 
 .none {
   display: none;
 }
 
-/* Header */
+// ////////////////////////////////////////////////////////////
+// Header
+// ////////////////////////////////////////////////////////////
 
 .header {
-    position: relative;
-    overflow: hidden;
-    padding-top: 80px;
-    padding-bottom: 80px;
+  position: relative;
+  overflow: hidden;
+  padding-top: $section-padding-y;
+  padding-bottom: $section-padding-y;
 
-    border-bottom-right-radius: 100px;
-    /* background: #252525 linear-gradient(115.46deg, #2f2f2f 20.75%, #202020 80.24%); */
-    border-color: #000;
-    color: #fff;
+  border-bottom-right-radius: $radius-header;
+  border-color: $color-black;
+  color: $color-white;
 }
 
-.header .container {
-    position: relative;
-    z-index: 9;
+
+// Интерполяция селектора: имя класса берётся из переменной
+$header-container: container;
+$hover-suffix: "";
+$anchor-attr: "";
+
+.header .#{$header-container} {
+  position: relative;
+  z-index: 9;
 }
 
 .header-video {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-bottom-right-radius: 100px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-bottom-right-radius: $radius-header;
 }
 
 .header-row {
-    display: flex;
-    align-items: center;
-    column-gap: 60px;
+  display: flex;
+  align-items: center;
+  column-gap: $gap-header-row;
 }
 
 .header-img {
-    border-radius: 80px;
+  border-radius: $radius-img-header;
 }
 
 .header-title {
-    margin-bottom: 10px;
-    font-weight: bold;
-    font-size: 60px;
+  margin-bottom: $margin-bottom-header-title;
+  font-weight: bold;
+  font-size: $size-header-title;
 }
 
 .header-text {
-    margin-bottom: 20px;
-    font-size: 26px;
-    font-weight: 300;
+  margin-bottom: $margin-bottom-header-text;
+  font-size: $size-header-text;
+  font-weight: 300;
 }
 
 .header-btns {
   display: flex;
-  column-gap: 20px;
+  column-gap: $gap-btns;
 }
 
 .btn {
@@ -86,16 +163,17 @@ body {
   padding-top: 15px;
   padding-left: 25px;
   padding-right: 25px;
-  background-color: #000000;
-  border-radius: 8px;
-  color: #fff;
-  line-height: 1;
+  background-color: $color-black;
+  border-radius: $radius-btn;
+  color: $color-white;
+  line-height: $line-height-one;
 
-  transition: all 0.2s linear;
+  transition: $transition-fast;
 }
 
-.btn:hover {
-  background-color: #0e2c58;
+// Интерполяция в псевдоклассе (остаётся стандартный :hover, но показано через #{$})
+.btn:hover#{$hover-suffix} {
+  background-color: $color-accent;
 }
 
 .btn-outline {
@@ -104,28 +182,30 @@ body {
   padding-left: 25px;
   padding-right: 25px;
 
-  border: 1px solid #3b3b3b;
-  border-radius: 8px;
+  border: 1px solid $color-gray-border;
+  border-radius: $radius-btn;
 
-  color: #fff;
-  line-height: 1;
+  color: $color-white;
+  line-height: $line-height-one;
 
-  transition: all 0.2s linear;
+  transition: $transition-fast;
 }
 
 .btn-outline:hover {
-  border-color: #0e2c58;
+  border-color: $color-accent;
 }
 
-/* Portfolio */
+// ////////////////////////////////////////////////////////////
+// Portfolio
+// ////////////////////////////////////////////////////////////
 
 .portfolio {
-  padding: 80px 0;
+  padding: $section-padding-y 0;
 }
 
 .portfolio-title {
-  margin-bottom: 65px;
-  font-size: 52px;
+  margin-bottom: $margin-bottom-portfolio-title;
+  font-size: $size-portfolio-title;
   font-weight: 700;
   text-align: center;
 }
@@ -133,7 +213,7 @@ body {
 .projects {
   display: flex;
   flex-direction: column;
-  row-gap: 70px;
+  row-gap: $gap-projects-row;
   align-items: center;
 }
 
@@ -142,10 +222,10 @@ body {
 }
 
 .project-img {
-  margin-bottom: 30px;
-  border-radius: 30px;
+  margin-bottom: $margin-bottom-project-img;
+  border-radius: $radius-img-project;
 
-  transition: opacity 0.2s ease-in;
+  transition: $transition-img;
 }
 
 .project-img:hover {
@@ -153,33 +233,36 @@ body {
 }
 
 .project-title {
-  font-size: 20px;
+  font-size: $size-project-title;
 }
 
-.project-title a {
-  color: #000000;
+// Интерполяция селектора с атрибутом (ссылка внутри заголовка проекта)
+.project-title a#{$anchor-attr} {
+  color: $color-black;
   text-decoration: underline;
 }
 
-/* Contacts */
+// ////////////////////////////////////////////////////////////
+// Contacts
+// ////////////////////////////////////////////////////////////
 
 .contacts {
-  padding: 80px 0;
-  border-top-left-radius: 100px;
-  background-color: #252525;
-  color: #fff;
+  padding: $contacts-padding-y 0;
+  border-top-left-radius: $radius-header;
+  background-color: $color-dark-bg;
+  color: $color-white;
 }
 
 .contacts-title {
-  margin-bottom: 65px;
-  font-size: 52px;
+  margin-bottom: $margin-bottom-contacts-title;
+  font-size: $size-portfolio-title;
   font-weight: 700;
   text-align: center;
 }
 
 .messangers {
   display: flex;
-  column-gap: 30px;
+  column-gap: $gap-messangers;
   flex-wrap: wrap;
 }
 
@@ -187,44 +270,49 @@ body {
   flex-grow: 1;
 
   display: flex;
-  column-gap: 15px;
+  column-gap: $gap-messanger;
   align-items: center;
 
   padding: 46px 20px;
-  border-radius: 20px;
-  border: 1px solid #363636;
+  border-radius: $radius-messanger;
+  border: 1px solid $color-gray-border;
 
-  color: #fff;
-  font-size: 20px;
+  color: $color-white;
+  font-size: $size-messanger;
 
-  transition: background-color 0.2s;
+  transition: $transition-bg;
 }
 
 .messanger:hover {
-  background-color: #1E1E1E;
+  background-color: #1e1e1e;
 }
 
-/* Footer */
+// ////////////////////////////////////////////////////////////
+// Footer
+// ////////////////////////////////////////////////////////////
 
 .footer {
-  padding: 30px;
-  background-color: #1E1E1E;
-  color: #5D5D5D;
+  padding: $footer-padding-y;
+  background-color: $color-footer-bg;
+  color: $color-footer-text;
 }
 
-.footer a {
-  color: #5886A8;
+// Интерполяция селектора: ссылка внутри футера
+.footer a#{$anchor-attr} {
+  color: $color-footer-link;
 }
 
 .footer-inner {
-  font-size: 14px;
+  font-size: $size-footer-inner;
   text-align: center;
 }
 
-/* Inner Page */
+// ////////////////////////////////////////////////////////////
+// Inner Page
+// ////////////////////////////////////////////////////////////
 
 .inner-page {
-  padding: 80px 0 40px;
+  padding: 80px 0 $margin-bottom-inner-page;
 }
 
 .inner-page-details {
@@ -233,12 +321,12 @@ body {
   row-gap: 25px;
   align-items: center;
 
-  margin-bottom: 40px;
+  margin-bottom: $margin-bottom-inner-page-details;
   text-align: center;
 }
 
 .inner-page-title {
-  font-size: 52px;
+  font-size: $size-inner-page-title;
   font-weight: 700;
 }
 
@@ -249,23 +337,23 @@ body {
   flex-direction: column;
   row-gap: 25px;
 
-  color: #555555;
-  line-height: 1.5;
+  color: $color-gray-text;
+  line-height: $line-height-text;
 }
 
 .inner-page-link {
-  color: #000;
+  color: $color-black;
 }
 
 .inner-page-link a {
-  color: #000;
+  color: $color-black;
   text-decoration: underline;
 }
 
 .inner-page-img {
   display: block;
   margin: 0 auto;
-  margin-bottom: 40px;
+  margin-bottom: $margin-bottom-inner-page-img;
 }
 
 .inner-page-backlink {
@@ -278,13 +366,13 @@ body {
   align-items: center;
   justify-content: center;
 
-  background-color: #f1f1f1;
+  background-color: $color-gray-light;
   text-align: center;
-  color: #000;
+  color: $color-black;
 
-  transition: all 0.2s ease-in;
+  transition: $transition-backlink;
 }
 
 .inner-page-backlink:hover {
-  background-color: #dedede;
+  background-color: $color-gray-mid;
 }

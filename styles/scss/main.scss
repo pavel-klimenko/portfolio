@@ -1,8 +1,9 @@
 // Главный файл — точка входа
 // Использует модульную архитектуру с @use и @forward
 
-// Подключаем переменные и миксины как конфигурацию
+// Подключаем абстракции (переменные, функции, миксины)
 @use "abstracts/variables" as *;
+@use "abstracts/functions" as *;
 @use "abstracts/mixins" as *;
 
 // Подключаем базовые стили
@@ -19,6 +20,7 @@
 
 // Экспортируем всё наружу (для использования в других проектах как библиотека)
 @forward "abstracts/variables";
+@forward "abstracts/functions";
 @forward "abstracts/mixins";
 @forward "base/base";
 @forward "components/header";

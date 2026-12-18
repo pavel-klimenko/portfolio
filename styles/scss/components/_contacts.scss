@@ -1,12 +1,18 @@
 // Contacts компонент
+// Демонстрирует alpha-color, contrast-color, spacing функции и условные миксины
 
 @use "variables" as *;
+@use "functions" as *;
+@use "mixins" as *;
 
 .contacts {
   padding: $contacts-padding-y 0;
   border-top-left-radius: $radius-header;
   background-color: $color-dark-bg;
   color: $color-white;
+
+  // Автоматический контрастный цвет (демонстрация функции)
+  // color: contrast-color($color-dark-bg); // вернёт #fff
 }
 
 .contacts-title {
@@ -20,6 +26,9 @@
   display: flex;
   column-gap: $gap-messangers;
   flex-wrap: wrap;
+
+  // Использование spacing функции для gap
+  // gap: spacing(4);
 }
 
 .messanger {
@@ -37,20 +46,43 @@
   font-size: $size-messanger;
 
   @include transition($property: background-color, $duration: 0.2s);
+
+  // Пример alpha-color для hover фона
+  &:hover {
+    background-color: alpha-color($color-white, 0.08);
+  }
+
+  // Демонстрация text-truncate миксина с условием
+  // @include text-truncate(1);
 }
 
-.messanger:hover {
-  background-color: #1e1e1e;
-}
+// Пример генерации модификаторов через @each и интерполяцию
+// (раскомментировать для генерации утилитарных классов)
+// @each $messenger-name in (telegram, whatsapp, vk) {
+//   .messanger--#{$messenger-name} {
+//     @include modifier($messenger-name) {
+//       // Специфичные стили для каждого мессенджера
+//       @if $messenger-name == telegram {
+//         border-color: #0088cc;
+//         &:hover { background-color: alpha-color(#0088cc, 0.1); }
+//       } @else if $messenger-name == whatsapp {
+//         border-color: #25d366;
+//         &:hover { background-color: alpha-color(#25d366, 0.1); }
+//       } @else if $messenger-name == vk {
+//         border-color: #0077ff;
+//         &:hover { background-color: alpha-color(#0077ff, 0.1); }
+//       }
+//     }
+//   }
+// }
 
-// Media queries для contacts
-@include breakpoint(desktop) {
+@include media(desktop) {
   .contacts-title {
     font-size: $size-title-1080;
   }
 }
 
-@include breakpoint(mobile) {
+@include media(mobile) {
   .contacts {
     padding: $padding-portfolio-767;
   }
@@ -62,6 +94,11 @@
 
   .messangers {
     gap: $gap-messangers-767;
+
+    // Пример when/unless миксинов
+    @include when($gap-messangers-767 < $gap-messangers) {
+      flex-direction: column;
+    }
   }
 
   .messanger {

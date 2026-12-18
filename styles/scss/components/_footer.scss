@@ -1,26 +1,46 @@
 // Footer компонент
+// Демонстрирует fluid-type, z-index, contrast-color функции
 
 @use "variables" as *;
+@use "functions" as *;
+@use "mixins" as *;
 
 .footer {
   padding: $footer-padding-y;
   background-color: $color-footer-bg;
   color: $color-footer-text;
+
+  // Пример fluid padding
+  // padding: fluid-spacing(20px, 30px);
 }
 
 // Интерполяция селектора
 .footer a#{$anchor-attr} {
   color: $color-footer-link;
+
+  // Hover через lighten-color функцию
+  &:hover {
+    color: lighten-color($color-footer-link, 20%);
+  }
 }
 
 .footer-inner {
   font-size: $size-footer-inner;
   text-align: center;
+
+  // Fluid typography
+  // @include fluid-type(12px, 14px);
 }
 
-// Media queries для footer
-@include breakpoint(mobile) {
+@include media(mobile) {
   .footer-inner {
     font-size: $size-footer-inner-767;
   }
 }
+
+// Пример использования z-index функции для sticky footer
+// .footer {
+//   position: sticky;
+//   bottom: 0;
+//   z-index: z-index(sticky);
+// }

@@ -1,6 +1,9 @@
 // Header компонент
+// Демонстрирует использование функций, условий (@if/@else) и интерполяции
 
 @use "variables" as *;
+@use "functions" as *;
+@use "mixins" as *;
 
 .header {
   position: relative;
@@ -11,12 +14,16 @@
   border-bottom-right-radius: $radius-header;
   border-color: $color-black;
   color: $color-white;
+
+  // Использование функции contrast-color для автоматического цвета текста
+  // background-color: $color-dark-bg; // раскомментировать для теста
+  // color: contrast-color($color-dark-bg);
 }
 
-// Интерполяция селектора
+// Интерполяция селектора через переменную
 .header .#{$header-container} {
   position: relative;
-  z-index: 9;
+  z-index: z-index(header); // Использование функции z-index()
 }
 
 .header-video {
@@ -38,63 +45,58 @@
 
 .header-img {
   border-radius: $radius-img-header;
+  // Демонстрация aspect-ratio миксина
+  // @include aspect-ratio(1);
 }
 
 .header-title {
   margin-bottom: $margin-bottom-header-title;
   font-weight: bold;
   font-size: $size-header-title;
+
+  // Альтернатива: fluid typography через функцию
+  // @include fluid-type(32px, 60px);
+  // или через миксин heading
+  // @include heading(1);
 }
 
 .header-text {
   margin-bottom: $margin-bottom-header-text;
   font-size: $size-header-text;
   font-weight: 300;
+
+  // Использование fluid-type функции
+  // @include fluid-type(18px, 26px);
 }
 
 .header-btns {
   display: flex;
   column-gap: $gap-btns;
+  flex-wrap: wrap; // адаптивность без медиазапроса
 }
 
+// Демонстрация button-variant миксина с условиями
 .btn {
+  @include button-variant(primary, md);
+
+  // Переопределение для конкретного случая
   height: 48px;
   padding-top: 15px;
   padding-left: 25px;
   padding-right: 25px;
-  background-color: $color-black;
-  border-radius: $radius-btn;
-  color: $color-white;
-  line-height: $line-height-one;
-
-  @include transition;
-}
-
-.btn:hover#{$hover-suffix} {
-  background-color: $color-accent;
 }
 
 .btn-outline {
+  @include button-variant(outline, md);
+
   height: 48px;
   padding-top: 15px;
   padding-left: 25px;
   padding-right: 25px;
-
-  border: 1px solid $color-gray-border;
-  border-radius: $radius-btn;
-
-  color: $color-white;
-  line-height: $line-height-one;
-
-  @include transition;
 }
 
-.btn-outline:hover {
-  border-color: $color-accent;
-}
-
-// Media queries для header
-@include breakpoint(desktop) {
+// Media queries через миксин media() (использует breakpoint-value функция)
+@include media(desktop) {
   .header-row {
     column-gap: $gap-header-row-1080;
   }
@@ -113,7 +115,7 @@
   }
 }
 
-@include breakpoint(mobile) {
+@include media(mobile) {
   .header {
     padding-top: $padding-header-top-767;
     padding-bottom: $padding-header-bottom-767;
@@ -143,5 +145,17 @@
   .btn-outline {
     height: $height-btn-767;
     padding: $padding-btn-767;
+
+    // Пример условного миксина unless/when
+    @include when($height-btn-767 < 48px) {
+      font-size: 14px;
+    }
+  }
+}
+
+// Пример использования min-media для desktop-first подхода
+@include min-media(mobile) {
+  .header-row {
+    // Стили только для ширины больше мобильной
   }
 }

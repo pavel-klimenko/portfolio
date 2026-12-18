@@ -1,4 +1,11 @@
 // Миксины Sass
+// Использует функции из _functions.scss для условной логики и вычислений
+
+@use "functions" as *;
+
+// ////////////////////////////////////////////////////////////
+// LAYOUT МИКСИНЫ
+// ////////////////////////////////////////////////////////////
 
 @mixin flex-center {
   display: flex;
@@ -18,23 +25,282 @@
   row-gap: $gap;
 }
 
-@mixin transition($property: all, $duration: 0.2s, $timing: linear) {
-  transition: $property $duration $timing;
+/// Адаптивная сетка с условным количеством колонок
+/// @param $cols-mobile - колонки на мобильном
+/// @param $cols-desktop - колонки на десктопе
+/// @param $gap - отступ между элементами
+@mixin responsive-grid($cols-mobile: 1, $cols-desktop: 3, $gap: spacing(3)) {
+  display: grid;
+  gap: $gap;
+  grid-template-columns: repeat($cols-mobile, 1fr);
+
+  @include breakpoint(desktop) {
+    grid-template-columns: repeat($cols-desktop, 1fr);
+  }
 }
 
-@mixin breakpoint($point) {
-  @if $point == desktop {
-    @media (max-width: #{$breakpoint-desktop}) {
-      @content;
+// ////////////////////////////////////////////////////////////
+// ТИПОГРАФИЯ МИКСИНЫ (ИСПОЛЬЗУЮТ ФУНКЦИИ)
+// ////////////////////////////////////////////////////////////
+
+/// Fluid typography — адаптивный размер шрифта через clamp()
+/// @param $min-size - минимальный размер
+/// @param $max-size - максимальный размер
+@mixin fluid-type($min-size, $max-size) {
+  font-size: fluid-font-size($min-size, $max-size);
+}
+
+/// Адаптивный заголовок с пресетами
+/// @param $level - уровень заголовка (1-6)
+@mixin heading($level: 1) {
+  font-weight: 700;
+  line-height: 1.2;
+
+  @if $level == 1 {
+    @include fluid-type(32px, 60px);
+  } @else if $level == 2 {
+    @include fluid-type(28px, 52px);
+  } @else if $level == 3 {
+    @include fluid-type(24px, 42px);
+  } @else if $level == 4 {
+    @include fluid-type(20px, 32px);
+  } @else if $level == 5 {
+    @include fluid-type(18px, 24px);
+  } @else if $level == 6 {
+    @include fluid-type(16px, 20px);
+  }
+}
+
+/// Адаптивный текст
+/// @param $size - sm|md|lg
+@mixin text($size: md) {
+  @if $size == sm {
+    @include fluid-type(14px, 16px);
+  } @else if $size == md {
+    @include fluid-type(16px, 18px);
+  } @else if $size == lg {
+    @include fluid-type(18px, 22px);
+  }
+
+  line-height: fluid-line-height(1.5);
+}
+
+// ////////////////////////////////////////////////////////////
+// КОМПОНЕНТНЫЕ МИКСИНЫ С УСЛОВИЯМИ
+// ////////////////////////////////////////////////////////////
+
+/// Кнопка с вариантами и размерами (демонстрация @if/@else)
+/// @param $variant - primary|outline|ghost|danger
+/// @param $size - sm|md|lg
+@mixin button-variant($variant: primary, $size: md) {
+  // Базовые стили
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-btn;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  @include transition;
+
+  // Размеры через условную логику
+  @if $size == sm {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+  } @else if $size == md {
+    height: 48px;
+    padding: 0 25px;
+    font-size: 16px;
+  } @else if $size == lg {
+    height: 56px;
+    padding: 0 32px;
+    font-size: 18px;
+  } @else {
+    @warn "Unknown button size: #{$size}";
+  }
+
+  // Варианты через условную логику
+  @if $variant == primary {
+    background-color: $color-black;
+    color: $color-white;
+    border: none;
+
+    &:hover,
+    &:focus {
+      background-color: darken-color($color-black, 10%);
+      transform: translateY(-1px);
     }
-  } @else if $point == mobile {
-    @media (max-width: #{$breakpoint-mobile}) {
-      @content;
+  } @else if $variant == outline {
+    background-color: transparent;
+    color: $color-white;
+    border: 1px solid $color-gray-border;
+
+    &:hover,
+    &:focus {
+      border-color: $color-accent;
+      background-color: alpha-color($color-accent, 0.1);
+    }
+  } @else if $variant == ghost {
+    background-color: transparent;
+    color: $color-white;
+    border: none;
+
+    &:hover,
+    &:focus {
+      background-color: alpha-color($color-white, 0.1);
+    }
+  } @else if $variant == danger {
+    background-color: #c0392b;
+    color: $color-white;
+    border: none;
+
+    &:hover,
+    &:focus {
+      background-color: darken-color(#c0392b, 10%);
+    }
+  } @else {
+    @warn "Unknown button variant: #{$variant}";
+  }
+
+  // Активное состояние
+  &:active {
+    transform: translateY(0);
+  }
+
+  // Disabled состояние
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+/// Карточка с вариантами высоты
+/// @param $variant - default|compact|elevated
+@mixin card($variant: default) {
+  border-radius: 16px;
+  overflow: hidden;
+  @include transition($property: transform, $duration: 0.3s);
+
+  @if $variant == default {
+    background-color: $color-white;
+    border: 1px solid $color-gray-border;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px alpha-color($color-black, 0.1);
+    }
+  } @else if $variant == compact {
+    background-color: $color-gray-light;
+    border: none;
+    padding: spacing(3);
+
+    &:hover {
+      background-color: $color-gray-mid;
+    }
+  } @else if $variant == elevated {
+    background-color: $color-white;
+    border: none;
+    box-shadow: 0 4px 12px alpha-color($color-black, 0.08);
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px alpha-color($color-black, 0.15);
     }
   }
 }
 
-// Интерполяция в миксине для динамических селекторов
+/// Модальное окно с z-index из функции
+@mixin modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: z-index(modal);
+  background-color: $color-white;
+  border-radius: 16px;
+  padding: spacing(6);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 48px alpha-color($color-black, 0.2);
+}
+
+/// Tooltip с z-index
+@mixin tooltip {
+  position: absolute;
+  z-index: z-index(tooltip);
+  padding: spacing(1) spacing(2);
+  background-color: $color-black;
+  color: $color-white;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+// ////////////////////////////////////////////////////////////
+// УТИЛИТАРНЫЕ МИКСИНЫ С УСЛОВИЯМИ
+// ////////////////////////////////////////////////////////////
+
+/// Визуально скрытый элемент (для доступности)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Clearfix
+@mixin clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+/// Аспект-ratio контейнер
+/// @param $ratio - соотношение сторон (например 16/9)
+@mixin aspect-ratio($ratio) {
+  position: relative;
+  width: 100%;
+  padding-top: percentage(1 / $ratio);
+
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/// Усечение текста с многоточием
+/// @param $lines - количество строк (1 = однострочное)
+@mixin text-truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ////////////////////////////////////////////////////////////
+// ИНТЕРПОЛЯЦИЯ В МИКСИНАХ (BEM)
+// ////////////////////////////////////////////////////////////
+
 @mixin element($element) {
   &__#{$element} {
     @content;
@@ -43,6 +309,25 @@
 
 @mixin modifier($modifier) {
   &--#{$modifier} {
+    @content;
+  }
+}
+
+// ////////////////////////////////////////////////////////////
+// МЕДИАЗАПРОСЫ ЧЕРЕЗ ФУНКЦИИ
+// ////////////////////////////////////////////////////////////
+
+/// Медиазапрос через функцию breakpoint-value()
+/// @param $point - desktop|mobile
+@mixin media($point) {
+  @media (max-width: breakpoint-value($point)) {
+    @content;
+  }
+}
+
+/// Минимальная ширина
+@mixin min-media($point) {
+  @media (min-width: breakpoint-value($point) + 1px) {
     @content;
   }
 }

@@ -1,9 +1,15 @@
 // Portfolio компонент
+// Демонстрирует функции fluid-type, spacing, responsive-grid и условные миксины
 
 @use "variables" as *;
+@use "functions" as *;
+@use "mixins" as *;
 
 .portfolio {
   padding: $section-padding-y 0;
+
+  // Пример fluid spacing через функцию
+  // padding: fluid-spacing(40px, 80px) 0;
 }
 
 .portfolio-title {
@@ -11,6 +17,9 @@
   font-size: $size-portfolio-title;
   font-weight: 700;
   text-align: center;
+
+  // Использование heading миксина (внутри @if/@else для уровней)
+  // @include heading(2);
 }
 
 .projects {
@@ -18,10 +27,16 @@
   flex-direction: column;
   row-gap: $gap-projects-row;
   align-items: center;
+
+  // Альтернатива: responsive-grid миксин с условиями для колонок
+  // @include responsive-grid(1, 2, spacing(4));
 }
 
 .project {
   text-align: center;
+
+  // Пример card миксина с вариантами через @if/@else
+  // @include card(elevated);
 }
 
 .project-img {
@@ -29,6 +44,9 @@
   border-radius: $radius-img-project;
 
   @include transition($property: opacity, $duration: 0.2s, $timing: ease-in);
+
+  // Пример aspect-ratio для изображений
+  // @include aspect-ratio(4/3);
 }
 
 .project-img:hover {
@@ -37,22 +55,30 @@
 
 .project-title {
   font-size: $size-project-title;
+
+  // Fluid typography через функцию
+  // @include fluid-type(16px, 20px);
 }
 
 // Интерполяция селектора
 .project-title a#{$anchor-attr} {
   color: $color-black;
   text-decoration: underline;
+
+  // hover эффект через color функции
+  &:hover {
+    color: darken-color($color-black, 20%);
+  }
 }
 
-// Media queries для portfolio
-@include breakpoint(desktop) {
+// Media queries через функцию breakpoint-value()
+@include media(desktop) {
   .portfolio-title {
     font-size: $size-title-1080;
   }
 }
 
-@include breakpoint(mobile) {
+@include media(mobile) {
   .portfolio {
     padding: $padding-portfolio-767;
   }
@@ -74,4 +100,10 @@
   .project-title {
     font-size: $size-project-title-767;
   }
+}
+
+// Демонстрация условного рендеринга через @if в корне
+@if $size-portfolio-title-767 < $size-portfolio-title {
+  // Этот блок скомпилируется только если условие истинно
+  // Можно использовать для генерации утилитарных классов
 }

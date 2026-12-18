@@ -1,9 +1,15 @@
 // Inner Page компонент
+// Демонстрирует fluid-type, spacing, heading миксины и @if/@else условия
 
 @use "variables" as *;
+@use "functions" as *;
+@use "mixins" as *;
 
 .inner-page {
   padding: 80px 0 $margin-bottom-inner-page;
+
+  // Fluid padding через функцию
+  // padding: fluid-spacing(40px, 80px) 0 fluid-spacing(20px, 40px);
 }
 
 .inner-page-details {
@@ -14,11 +20,17 @@
 
   margin-bottom: $margin-bottom-inner-page-details;
   text-align: center;
+
+  // Gap через spacing функцию
+  // row-gap: spacing(4);
 }
 
 .inner-page-title {
   font-size: $size-inner-page-title;
   font-weight: 700;
+
+  // Использование heading миксина (с условиями внутри)
+  // @include heading(1);
 }
 
 .inner-page-text {
@@ -30,6 +42,9 @@
 
   color: $color-gray-text;
   line-height: $line-height-text;
+
+  // Fluid type для текста
+  // @include text(md);
 }
 
 .inner-page-link {
@@ -39,12 +54,19 @@
 .inner-page-link a {
   color: $color-black;
   text-decoration: underline;
+
+  &:hover {
+    color: darken-color($color-black, 30%);
+  }
 }
 
 .inner-page-img {
   display: block;
   margin: 0 auto;
   margin-bottom: $margin-bottom-inner-page-img;
+
+  // Aspect ratio для изображения
+  // @include aspect-ratio(16/9);
 }
 
 .inner-page-backlink {
@@ -62,20 +84,22 @@
   color: $color-black;
 
   @include transition;
+
+  // Пример card миксина
+  // @include card(default);
 }
 
 .inner-page-backlink:hover {
   background-color: $color-gray-mid;
 }
 
-// Media queries для inner page
-@include breakpoint(desktop) {
+@include media(desktop) {
   .inner-page-title {
     font-size: $size-title-1080;
   }
 }
 
-@include breakpoint(mobile) {
+@include media(mobile) {
   .inner-page {
     padding: $padding-inner-page-767;
   }
@@ -102,3 +126,10 @@
     padding: $padding-inner-page-backlink-767;
   }
 }
+
+// Демонстрация @if на уровне корня для генерации утилит
+// @if $size-inner-page-title-767 < $size-inner-page-title {
+//   .inner-page-title {
+//     // Дополнительные мобильные стили
+//   }
+// }

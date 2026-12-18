@@ -1,11 +1,17 @@
 // Базовые стили
+// Демонстрирует fluid-type, spacing, contrast-color функции
 
 @use "variables" as *;
+@use "functions" as *;
+@use "mixins" as *;
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 html {
   scroll-behavior: smooth;
+
+  // Fluid base font-size для rem-базовой типографики
+  // font-size: fluid-font-size(14px, 16px); // 1rem = 14-16px адаптивно
 }
 
 body {
@@ -13,14 +19,92 @@ body {
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
+
+  // Базовый размер через fluid-type
+  // @include fluid-type(16px, 18px);
+  // line-height: fluid-line-height(1.5);
 }
 
 .container {
   max-width: $container-max-width;
   margin: 0 auto;
   padding: 0 $container-padding;
+
+  // Альтернатива через container-width функцию
+  // max-width: container-width();
 }
 
 .none {
   display: none;
+}
+
+// Утилитарные классы через @each и интерполяцию
+// Генерация spacing утилит (margin/padding)
+$spacers: (
+  xs: spacing(1),
+  sm: spacing(2),
+  md: spacing(3),
+  lg: spacing(4),
+  xl: spacing(5),
+  xxl: spacing(6)
+);
+
+@each $name, $value in $spacers {
+  .m-#{$name} { margin: $value; }
+  .mt-#{$name} { margin-top: $value; }
+  .mb-#{$name} { margin-bottom: $value; }
+  .ml-#{$name} { margin-left: $value; }
+  .mr-#{$name} { margin-right: $value; }
+  .mx-#{$name} { margin-left: $value; margin-right: $value; }
+  .my-#{$name} { margin-top: $value; margin-bottom: $value; }
+
+  .p-#{$name} { padding: $value; }
+  .pt-#{$name} { padding-top: $value; }
+  .pb-#{$name} { padding-bottom: $value; }
+  .pl-#{$name} { padding-left: $value; }
+  .pr-#{$name} { padding-right: $value; }
+  .px-#{$name} { padding-left: $value; padding-right: $value; }
+  .py-#{$name} { padding-top: $value; padding-bottom: $value; }
+}
+
+// Генерация text-align утилит
+$text-aligns: (left, center, right, justify);
+
+@each $align in $text-aligns {
+  .text-#{$align} {
+    text-align: $align;
+  }
+}
+
+// Генерация display утилит с условиями
+$displays: (block, inline-block, flex, inline-flex, grid, none);
+
+@each $display in $displays {
+  .d-#{$display} {
+    display: $display;
+  }
+}
+
+// Пример условной генерации responsive утилит
+@each $point in (mobile, desktop) {
+  @if $point == mobile {
+    @media (max-width: breakpoint-value($point)) {
+      @each $name, $value in $spacers {
+        .m-#{$point}-#{$name} { margin: $value; }
+        .p-#{$point}-#{$name} { padding: $value; }
+      }
+    }
+  } @else {
+    @media (min-width: breakpoint-value($point)) {
+      @each $name, $value in $spacers {
+        .m-#{$point}-#{$name} { margin: $value; }
+        .p-#{$point}-#{$name} { padding: $value; }
+      }
+    }
+  }
+}
+
+// Visually hidden утилита через миксин
+.visually-hidden {
+  @include visually-hidden;
 }

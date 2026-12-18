@@ -1,0 +1,280 @@
+// Функции Sass
+// Содержит утилитарные функции для цветов, типографики, отступов и условной логики
+
+@use "variables" as *;
+
+// ////////////////////////////////////////////////////////////
+// ЦВЕТОВЫЕ ФУНКЦИИ
+// ////////////////////////////////////////////////////////////
+
+/// Осветляет цвет на заданный процент
+/// @param $color - базовый цвет
+/// @param $amount - процент осветления (0-100%)
+/// @return осветлённый цвет
+@function lighten-color($color, $amount) {
+  @return mix($color-white, $color, $amount);
+}
+
+/// Затемняет цвет на заданный процент
+/// @param $color - базовый цвет
+/// @param $amount - процент затемнения (0-100%)
+/// @return затемнённый цвет
+@function darken-color($color, $amount) {
+  @return mix($color-black, $color, $amount);
+}
+
+/// Изменяет прозрачность цвета
+/// @param $color - базовый цвет
+/// @param $alpha - значение альфа-канала (0-1)
+/// @return цвет с новой прозрачностью
+@function alpha-color($color, $alpha) {
+  @return rgba($color, $alpha);
+}
+
+/// Возвращает контрастный цвет (чёрный или белый) для заданного фона
+/// @param $bg-color - цвет фона
+/// @return #000 или #fff в зависимости от яркости фона
+@function contrast-color($bg-color) {
+  $lightness: lightness($bg-color);
+  @if $lightness > 50% {
+    @return $color-black;
+  } @else {
+    @return $color-white;
+  }
+}
+
+// ////////////////////////////////////////////////////////////
+// ТИПОГРАФИЧЕСКИЕ ФУНКЦИИ
+// ////////////////////////////////////////////////////////////
+
+/// Fluid typography с clamp() — адаптивный размер шрифта без медиазапросов
+/// @param $min-size - минимальный размер (мобильные)
+/// @param $max-size - максимальный размер (десктоп)
+/// @param $viewport-min - минимальная ширина вьюпорта (default: 320px)
+/// @param $viewport-max - максимальная ширина вьюпорта (default: 1200px)
+/// @return clamp() значение для font-size
+@function fluid-font-size($min-size, $max-size, $viewport-min: 320px, $viewport-max: 1200px) {
+  $min-px: if(unitless($min-size), #{$min-size}px, $min-size);
+  $max-px: if(unitless($max-size), #{$max-size}px, $max-size);
+  $min-vw: if(unitless($viewport-min), #{$viewport-min}px, $viewport-min);
+  $max-vw: if(unitless($viewport-max), #{$viewport-max}px, $viewport-max);
+
+  $slope: ($max-px - $min-px) / ($max-vw - $min-vw);
+  $intercept: $min-px - $slope * $min-vw;
+
+  @return clamp(#{$min-px}, #{$intercept} + #{$slope * 100}vw, #{$max-px});
+}
+
+/// Адаптивный line-height
+/// @param $base-line-height - базовый line-height
+/// @param $ratio - коэффициент адаптивности (default: 0.1)
+@function fluid-line-height($base-line-height, $ratio: 0.1) {
+  @return $base-line-height + $ratio;
+}
+
+// ////////////////////////////////////////////////////////////
+// ФУНКЦИИ ОТСТУПОВ И РАЗМЕРОВ
+// ////////////////////////////////////////////////////////////
+
+/// Адаптивные отступы с clamp()
+/// @param $min-spacing - минимальный отступ
+/// @param $max-spacing - максимальный отступ
+/// @return clamp() значение
+@function fluid-spacing($min-spacing, $max-spacing) {
+  @return fluid-font-size($min-spacing, $max-spacing);
+}
+
+/// Возвращает spacing из масштаба (8px base)
+/// @param $step - шаг масштаба (1 = 8px, 2 = 16px, etc.)
+/// @param $base - база (default: 8px)
+@function spacing($step, $base: 8px) {
+  @return $step * $base;
+}
+
+/// Адаптивный размер контейнера
+/// @param $max-width - максимальная ширина
+/// @param $padding - горизонтальные отступы
+/// @return ширина контейнера с учётом паддингов
+@function container-width($max-width: $container-max-width, $padding: $container-padding) {
+  @return $max-width + ($padding * 2);
+}
+
+// ////////////////////////////////////////////////////////////
+// ФУНКЦИИ БРЕЙКПОИНТОВ И УСЛОВИЙ
+// ////////////////////////////////////////////////////////////
+
+/// Проверяет, является ли брейкпоинт мобильным
+/// @param $point - имя брейкпоинта
+/// @return true/false
+@function is-mobile($point) {
+  @return $point == mobile;
+}
+
+/// Проверяет, является ли брейкпоинт десктопным
+/// @param $point - имя брейкпоинта
+/// @return true/false
+@function is-desktop($point) {
+  @return $point == desktop;
+}
+
+/// Возвращает значение брейкпоинта по имени
+/// @param $point - имя брейкпоинта (desktop|mobile)
+/// @return значение в пикселях
+@function breakpoint-value($point) {
+  @if $point == desktop {
+    @return $breakpoint-desktop;
+  } @else if $point == mobile {
+    @return $breakpoint-mobile;
+  } @else {
+    @error "Unknown breakpoint: #{$point}. Available: desktop, mobile";
+  }
+}
+
+/// Условный медиазапрос через функцию (альтернатива миксину)
+/// @param $point - брейкпоинт
+/// @param $content - контент для @content
+@mixin media($point) {
+  @media (max-width: breakpoint-value($point)) {
+    @content;
+  }
+}
+
+// ////////////////////////////////////////////////////////////
+// Z-INDEX УПРАВЛЕНИЕ
+// ////////////////////////////////////////////////////////////
+
+$z-index-base: 1;
+$z-index-dropdown: 100;
+$z-index-sticky: 200;
+$z-index-modal-backdrop: 300;
+$z-index-modal: 400;
+$z-index-popover: 500;
+$z-index-tooltip: 600;
+$z-index-header: 9;
+
+/// Получает z-index по имени слоя
+/// @param $layer - имя слоя (base|dropdown|sticky|modal-backdrop|modal|popover|tooltip|header)
+/// @return числовое значение z-index
+@function z-index($layer) {
+  @if $layer == base {
+    @return $z-index-base;
+  } @else if $layer == dropdown {
+    @return $z-index-dropdown;
+  } @else if $layer == sticky {
+    @return $z-index-sticky;
+  } @else if $layer == modal-backdrop {
+    @return $z-index-modal-backdrop;
+  } @else if $layer == modal {
+    @return $z-index-modal;
+  } @else if $layer == popover {
+    @return $z-index-popover;
+  } @else if $layer == tooltip {
+    @return $z-index-tooltip;
+  } @else if $layer == header {
+    @return $z-index-header;
+  } @else {
+    @warn "Unknown z-index layer: #{$layer}. Using base.";
+    @return $z-index-base;
+  }
+}
+
+// ////////////////////////////////////////////////////////////
+// УСЛОВНЫЕ МИКСИНЫ (ИСПОЛЬЗУЮЩИЕ @if/@else)
+// ////////////////////////////////////////////////////////////
+
+/// Кнопка с вариантами стилей
+/// @param $variant - primary|outline|ghost|danger
+/// @param $size - sm|md|lg
+@mixin button-variant($variant: primary, $size: md) {
+  // Размеры
+  @if $size == sm {
+    height: 36px;
+    padding: 8px 16px;
+    font-size: 14px;
+  } @else if $size == md {
+    height: 48px;
+    padding: 15px 25px;
+    font-size: 16px;
+  } @else if $size == lg {
+    height: 56px;
+    padding: 18px 32px;
+    font-size: 18px;
+  }
+
+  // Варианты
+  @if $variant == primary {
+    background-color: $color-black;
+    color: $color-white;
+    border: none;
+
+    &:hover {
+      background-color: darken-color($color-black, 10%);
+    }
+  } @else if $variant == outline {
+    background-color: transparent;
+    color: $color-white;
+    border: 1px solid $color-gray-border;
+
+    &:hover {
+      border-color: $color-accent;
+      background-color: alpha-color($color-accent, 0.1);
+    }
+  } @else if $variant == ghost {
+    background-color: transparent;
+    color: $color-white;
+    border: none;
+
+    &:hover {
+      background-color: alpha-color($color-white, 0.1);
+    }
+  } @else if $variant == danger {
+    background-color: #c0392b;
+    color: $color-white;
+    border: none;
+
+    &:hover {
+      background-color: darken-color(#c0392b, 10%);
+    }
+  } @else {
+    @warn "Unknown button variant: #{$variant}";
+  }
+
+  border-radius: $radius-btn;
+  line-height: $line-height-one;
+  @include transition;
+}
+
+/// Адаптивный контейнер с условной логикой
+/// @param $breakpoint - mobile|desktop|wide
+@mixin responsive-container($breakpoint: desktop) {
+  @if $breakpoint == mobile {
+    max-width: 100%;
+    padding: 0 spacing(2);
+  } @else if $breakpoint == desktop {
+    max-width: $container-max-width;
+    padding: 0 $container-padding;
+  } @else if $breakpoint == wide {
+    max-width: 1400px;
+    padding: 0 spacing(4);
+  }
+
+  margin: 0 auto;
+}
+
+/// Условный рендеринг на основе существования переменной
+/// @param $condition - булево условие
+/// @param $content - стили для применения
+@mixin when($condition) {
+  @if $condition {
+    @content;
+  }
+}
+
+/// Условный рендеринг "если не"
+/// @param $condition - булево условие
+/// @param $content - стили для применения
+@mixin unless($condition) {
+  @if not $condition {
+    @content;
+  }
+}
